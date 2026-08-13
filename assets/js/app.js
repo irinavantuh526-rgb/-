@@ -493,6 +493,9 @@ function restartQuiz() {
 }
 
 function setupLeadForm() {
+  // Форма вынесена в отдельное приложение — на странице её может не быть.
+  if (!elements.leadForm) return;
+
   elements.leadForm.addEventListener("submit", event => {
     event.preventDefault();
     const formData = new FormData(elements.leadForm);
