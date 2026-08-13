@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ирина Вантух — финансовая аналитика + ИИ</title>
+  <meta name="description" content="Финансовая аналитика, управленческая отчетность, дашборды и диагностика бизнеса с использованием ИИ-инструментов.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="На главный экран">
+      <span class="brand-mark">IA</span>
+      <span><strong>Ирина Вантух</strong><small>финансовый аналитик</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Навигация">
+      <a href="#diagnostic">Диагностика</a>
+      <a href="#ai">ИИ</a>
+      <a href="#profile">Профиль</a>
+      <a href="#expertise">Экспертиза</a>
+      <a href="#proof">Документы</a>
+      <a href="#contact">Заявка</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="header-action" href="https://t.me/irinavantukh_website_bot" target="_blank" rel="noopener">Телеграм</a>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-content">
+        <p class="eyebrow">Финансовая аналитика + ИИ</p>
+        <h1>Финансовая аналитика для собственника: где бизнес теряет деньги, прибыль и управляемость</h1>
+        <p class="hero-lead">Помогаю собственникам видеть реальные цифры: движение денег, прибыль, обязательства, план-факт, маржинальность и управленческие дашборды. ИИ использую как рабочий инструмент для ускорения обработки данных, поиска закономерностей и подготовки черновиков аналитики.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#diagnostic">Пройти диагностику</a>
+          <a class="btn secondary" href="#contact">Связаться</a>
+        </div>
+        <p class="fine-print">Диагностика помогает увидеть возможные зоны риска, но не заменяет аудит и разбор документов.</p>
+      </div>
+      <div class="hero-visual" aria-label="Видео финансового аналитика">
+        <video class="hero-video" controls playsinline preload="metadata" aria-label="Ирина Вантух за работой с финансовой аналитикой">
+          <source src="assets/videos/site-hero.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+        <div class="metric-panel"><span>Индекс прозрачности</span><strong>0-100</strong></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Ключевые направления">
+      <div><strong>ДДС</strong><span>движение денег</span></div>
+      <div><strong>P&amp;L</strong><span>прибыль и расходы</span></div>
+      <div><strong>План-факт</strong><span>отклонения</span></div>
+      <div><strong>Дашборды</strong><span>управленческий экран</span></div>
+      <div><strong>ИИ</strong><span>ускорение аналитики</span></div>
+    </section>
+
+    <section class="section intro-grid">
+      <div>
+        <p class="eyebrow">Конкретный специалист, не обезличенный сервис</p>
+        <h2>Финансовый аналитик, который соединяет управленческий учет, автоматизацию и ИИ</h2>
+      </div>
+      <div class="intro-copy">
+        <p>Я помогаю собственникам и руководителям получать понятную финансовую картину бизнеса: движение денег, прибыль, обязательства, план-факт, маржинальность и управленческие дашборды.</p>
+        <p>ИИ используется как инструмент ускорения обработки данных, поиска закономерностей и подготовки черновиков аналитики. Финальные выводы проверяются специалистом.</p>
+      </div>
+    </section>
+
+    <section id="diagnostic" class="section diagnostic-section">
+      <div class="section-heading">
+        <p class="eyebrow">Квиз-диагностика</p>
+        <h2>Проверьте финансовую прозрачность бизнеса</h2>
+        <p>Ответьте на 9 вопросов и получите предварительный результат: индекс финансовой прозрачности, главные зоны риска и рекомендуемый формат работы.</p>
+      </div>
+      <div class="quiz-layout">
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-start" id="quizStart">
+            <h3>Диагностика займет несколько минут</h3>
+            <p>Результат формируется на основании ваших ответов. Это не аудит, не финансовое заключение и не гарантия результата.</p>
+            <button class="btn primary" type="button" id="startQuiz">Начать диагностику</button>
+          </div>
+          <div class="quiz-body hidden" id="quizBody">
+            <div class="progress-row">
+              <span id="questionCounter">Вопрос 1 из 9</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+            <h3 id="questionTitle"></h3>
+            <p class="question-hint" id="questionHint"></p>
+            <div class="options-grid" id="optionsGrid"></div>
+            <p class="error-text hidden" id="quizError">Выберите вариант ответа.</p>
+            <div class="quiz-actions">
+              <button class="btn ghost" type="button" id="prevQuestion">Назад</button>
+              <button class="btn primary" type="button" id="nextQuestion">Далее</button>
+            </div>
+          </div>
+        </div>
+        <aside class="diagnostic-note">
+          <h3>Что вы получите</h3>
+          <ul>
+            <li>Индекс финансовой прозрачности.</li>
+            <li>Главную зону риска.</li>
+            <li>Рекомендованный пакет услуг.</li>
+            <li>План первых действий.</li>
+            <li>Комментарий по применению ИИ, если он релевантен.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="result" class="section result-section hidden">
+      <div class="section-heading compact">
+        <p class="eyebrow">Предварительный результат</p>
+        <h2 id="resultTitle">Ваш предварительный результат</h2>
+        <p>Результат сформирован на основании ваших ответов. Это не аудит и не финансовое заключение.</p>
+      </div>
+      <div class="result-grid">
+        <div class="score-box">
+          <span>Индекс финансовой прозрачности</span>
+          <strong id="scoreValue">0</strong>
+          <div class="score-track"><div id="scoreBar"></div></div>
+          <p id="scoreText"></p>
+        </div>
+        <div class="risk-box">
+          <span>Главная зона внимания</span>
+          <h3 id="riskTitle"></h3>
+          <p id="riskText"></p>
+        </div>
+      </div>
+      <div class="proposal-grid">
+        <div class="proposal-main">
+          <p class="eyebrow">Рекомендованный формат</p>
+          <h3 id="packageTitle"></h3>
+          <p id="packageIntro"></p>
+          <ul id="packageList"></ul>
+        </div>
+        <div class="next-steps">
+          <p class="eyebrow">Первый план действий</p>
+          <ol id="stepsList"></ol>
+          <div class="ai-result hidden" id="aiResult">
+            <h4>Как ИИ может помочь в вашей ситуации</h4>
+            <p>ИИ может быть полезен для ускорения обработки выгрузок, поиска повторяющихся операций, подготовки черновиков аналитических комментариев и визуализации показателей. Финальные выводы должен проверить специалист.</p>
+          </div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <a class="btn primary" href="#contact">Получить разбор моей ситуации</a>
+        <button class="btn secondary" type="button" id="restartQuiz">Пройти заново</button>
+      </div>
+    </section>
+
+    <section id="ai" class="section ai-section">
+      <div class="section-heading">
+        <p class="eyebrow">ИИ в работе аналитика</p>
+        <h2>ИИ ускоряет аналитику, но решения остаются за специалистом</h2>
+        <p>ИИ-инструменты помогают быстрее обрабатывать выгрузки, находить повторяющиеся операции, искать аномалии, готовить черновики аналитических комментариев и визуализировать показатели.</p>
+      </div>
+      <div class="feature-grid">
+        <article><span class="feature-icon">01</span><h3>Обработка данных</h3><p>Быстрее структурировать выгрузки из таблиц, банков, CRM и учетных систем.</p></article>
+        <article><span class="feature-icon">02</span><h3>Поиск закономерностей</h3><p>Подсветить повторяющиеся операции, нетипичные значения и возможные отклонения.</p></article>
+        <article><span class="feature-icon">03</span><h3>Черновики отчетов</h3><p>Подготовить основу аналитического комментария, который затем проверяет специалист.</p></article>
+        <article><span class="feature-icon">04</span><h3>Дашборды</h3><p>Ускорить подготовку визуальных управленческих экранов и пояснений.</p></article>
+      </div>
+    </section>
+
+    <section id="profile" class="section profile-section profile-section-text">
+      <div class="profile-copy">
+        <p class="eyebrow">Профессиональный профиль</p>
+        <h2>Ирина Вантух — финансовый аналитик</h2>
+        <p>Более 25 лет я навожу порядок в бухгалтерском, управленческом и финансовом учете. Помогаю собственникам получать прозрачные и понятные цифры для управленческих решений: деньги, прибыль, обязательства, план-факт, маржинальность и дашборды.</p>
+        <p>Сейчас в работе использую классические инструменты финансового анализа и ИИ-инструменты для ускорения обработки данных, подготовки черновиков отчетов и поиска закономерностей.</p>
+        <p>Активно применяю <strong>AI и вайб-кодинг</strong>: автоматизирую процессы в бизнесе, разрабатываю алгоритмы решения конкретных задач и внедряю их — от Telegram-ботов, дашбордов до сценариев в n8n с помощью нейросетей. Не просто использую готовые инструменты, а <strong>создаю свои</strong>, чтобы финансовая функция работала быстрее и точнее.</p>
+        <div class="tool-tags" aria-label="Инструменты"><span>Excel</span><span>Google Sheets</span><span>Power BI</span><span>1С</span><span>Apps Script</span><span>ИИ</span></div>
+      </div>
+    </section>
+    <section id="expertise" class="section expertise-section">
+      <div class="section-heading">
+        <p class="eyebrow">Профессиональные компетенции</p>
+        <h2>Экспертиза на стыке финансового анализа, управленческого учета и автоматизации</h2>
+        <p>Блок составлен на основании предоставленного резюме и портфолио. На сайт вынесены только профессиональные компетенции: без персональных данных, желаемого дохода и служебных деталей из документов.</p>
+      </div>
+      <div class="expertise-summary">
+        <div>
+          <strong>25+ лет</strong>
+          <span>опыта в бухгалтерском, управленческом и финансовом учете</span>
+        </div>
+        <div>
+          <strong>ДДС · P&amp;L · БДР</strong>
+          <span>управленческая отчетность, план-факт и факторный анализ</span>
+        </div>
+        <div>
+          <strong>Excel · Power BI · 1С · ИИ</strong>
+          <span>автоматизация данных, проверки, дашборды и аналитические витрины</span>
+        </div>
+      </div>
+      <div class="expertise-grid">
+        <article>
+          <span>01</span>
+          <h3>Управленческая отчетность</h3>
+          <p>ОПиУ / P&amp;L, ДДС и БДДС, БДР, управленческий баланс, отчеты для руководства и финансовое закрытие периода.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Бюджетирование и анализ</h3>
+          <p>Годовые и квартальные бюджеты, план-факт, факторный анализ, детализация факта и контроль отклонений.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Финансовый контроль</h3>
+          <p>Реестры оплат, договоры, бюджетный контроль расходов, корректность статей, платежная дисциплина и качество данных.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Себестоимость и производство</h3>
+          <p>Калькуляция себестоимости, готовая продукция, технологические карты, ТМЦ, основные средства и инвентаризации.</p>
+        </article>
+        <article>
+          <span>05</span>
+          <h3>Автоматизация и BI</h3>
+          <p>Excel, Google Sheets, Apps Script, Power BI и 1С: справочники, проверки, загрузка банковских выписок, контроль дублей и дашборды.</p>
+        </article>
+        <article>
+          <span>06</span>
+          <h3>Методология и команда</h3>
+          <p>Учетная политика, восстановление учета, регламенты, методологическая поддержка сотрудников и управление бухгалтерской функцией.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="proof" class="section proof-section">
+      <div class="section-heading">
+        <h2>Опыт и квалификация подтверждаются документами и портфолио.</h2>
+      </div>
+      <div class="proof-carousel">
+        <div class="carousel-controls" aria-label="Навигация по документам">
+          <button class="carousel-btn" type="button" data-document-carousel="prev" aria-label="Предыдущий документ">‹</button>
+          <button class="carousel-btn" type="button" data-document-carousel="next" aria-label="Следующий документ">›</button>
+        </div>
+        <div class="document-grid document-carousel" id="documentCarousel" tabindex="0" aria-label="Документы и подтверждение опыта">
+        <button class="document-card proof-card" type="button" data-modal-title="Профильное образование" data-modal-text="Документ подтверждает базовое профильное образование. На сайте показано безопасное превью; полная копия может быть предоставлена по запросу после закрытия лишних персональных данных."><img src="assets/proofs/diplom-1-str-safe.webp" alt="Безопасное превью документа о профильном образовании"><span class="proof-facts"><b>Квалификация: экономист</b><em>Специальность: экономический факультет</em></span><span>Образование</span><strong>Профильное образование</strong><small class="institution">Учебное заведение: Львовский государственный аграрный университет</small><small>Без регистрационного номера</small></button>
+        <button class="document-card proof-card" type="button" data-modal-title="Бизнес-аналитика" data-modal-text="Документ подтверждает обучение по направлению бизнес-аналитики. Для публичного показа используется превью без раскрытия номера документа, QR-кода, подписи и иных лишних данных."><img src="assets/proofs/diplom-vantuh-i-a-biznes-analitika-safe.webp" alt="Безопасное превью диплома по бизнес-аналитике"><span class="proof-facts"><b>Квалификация: бизнес-аналитик</b><em>Специальность: бизнес-аналитика</em></span><span>Аналитика</span><strong>Бизнес-аналитика</strong><small class="institution">Учебное заведение: АНО ДПО «НАДПО»</small><small>Без регистрационного номера</small></button>
+        <button class="document-card proof-card" type="button" data-modal-title="Повышение квалификации" data-modal-text="Удостоверение подтверждает повышение квалификации. На сайте размещается только безопасное превью; идентификаторы и реквизиты скрыты."><img src="assets/proofs/udostoverenie-o-povyshenii-kvalifikatsii-000134237-safe.webp" alt="Безопасное превью удостоверения о повышении квалификации"><span class="proof-facts"><b>Квалификация: аналитик BI</b><em>Программа: Аналитика в Power BI</em></span><span>Квалификация</span><strong>Повышение квалификации</strong><small class="institution">Учебное заведение: Российская академия народного хозяйства и государственной службы при Президенте РФ</small><small>Без регистрационного номера</small></button>
+        <button class="document-card proof-card" type="button" data-modal-title="ИИ-навыки финансиста" data-modal-text="Сертификат подтверждает навыки применения ИИ в финансовой работе. Публичное превью не раскрывает лишние персональные данные и технические идентификаторы."><img src="assets/proofs/sertifikat-ii-proshyol-2026-sertifikat-ai-navyki-finansista-vantuh-i-a-safe.webp" alt="Безопасное превью сертификата по ИИ-навыкам финансиста"><span class="proof-facts"><b>Программа: AI-навыки финансиста</b><em>Направление: ИИ в финансовой аналитике</em></span><span>ИИ-навыки</span><strong>ИИ в финансовой аналитике</strong><small class="institution">Учебное заведение: онлайн-школа финансистов «Финансовый директор Мастер CFO»</small><small>Без регистрационного номера</small></button>
+        <button class="document-card proof-card" type="button" data-modal-title="AI-портфолио" data-modal-text="AI-портфолио показывает направление применения ИИ в финансовой аналитике и автоматизации. Для сайта используется безопасное превью без раскрытия закрытых рабочих материалов."><img src="assets/proofs/ai-portfolio-vantuh-i-a-safe.webp" alt="Безопасное превью AI-портфолио"><span class="proof-facts"><b>Материал: AI-портфолио</b><em>Направление: ИИ и финансовая автоматизация</em></span><span>Портфолио</span><strong>AI-портфолио</strong><small class="institution">Материал: AI-портфолио Вантух И.А.</small><small>Без регистрационного номера</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reports-section">
+      <div class="section-heading">
+        <p class="eyebrow">Примеры отчетов и дашбордов</p>
+        <h2>Демонстрационные отчеты, которые помогают собственнику управлять цифрами</h2>
+        <p>Блок собран по логике публичных демо-наборов Power BI и управленческой отчетности. Это не клиентские данные и не копии чужих скриншотов: на сайте показаны собственные схематичные превью, которые можно заменить реальными обезличенными отчетами после согласования.</p>
+      </div>
+      <div class="report-grid advanced-report-grid">
+        <article class="report-card report-demo-card">
+          <div class="report-card-top">
+            <span>Cash Flow</span>
+            <h3>ДДС и платежный календарь</h3>
+            <p>Показывает, хватит ли денег на ближайшие недели: поступления, платежи, остатки, обязательства и возможные кассовые разрывы.</p>
+          </div>
+          <div class="report-preview cash-preview" aria-hidden="true">
+            <div class="report-kpis"><b>13 недель</b><b>остаток</b><b>риск</b></div>
+            <div class="cash-bars"><span style="height: 42%"></span><span style="height: 64%"></span><span style="height: 38%"></span><span style="height: 78%"></span><span style="height: 58%"></span></div>
+            <div class="cash-flow-rows"><em>Поступления</em><em>Платежи</em><em>Прогноз остатка</em></div>
+          </div>
+          <ul>
+            <li>прогноз движения денег;</li>
+            <li>контроль оплат и обязательств;</li>
+            <li>раннее предупреждение о дефиците.</li>
+          </ul>
+        </article>
+        <article class="report-card report-demo-card">
+          <div class="report-card-top">
+            <span>P&amp;L / ОПиУ</span>
+            <h3>Прибыль и маржинальность</h3>
+            <p>Разделяет выручку, прямые расходы, валовую маржу, операционные расходы и прибыль по направлениям бизнеса.</p>
+          </div>
+          <div class="report-preview pnl-preview" aria-hidden="true">
+            <div class="waterfall"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="pnl-lines"><b>Выручка</b><b>Маржа</b><b>EBITDA</b><b>Прибыль</b></div>
+          </div>
+          <ul>
+            <li>понятная структура прибыли;</li>
+            <li>видимость убыточных направлений;</li>
+            <li>основание для управленческих решений.</li>
+          </ul>
+        </article>
+        <article class="report-card report-demo-card">
+          <div class="report-card-top">
+            <span>Plan / Fact</span>
+            <h3>План-факт и причины отклонений</h3>
+            <p>Сравнивает плановые и фактические показатели, фиксирует отклонения и помогает понять, где именно бизнес ушел от прогноза.</p>
+          </div>
+          <div class="report-preview variance-preview" aria-hidden="true">
+            <div class="variance-row"><b>Показатель</b><b>План</b><b>Факт</b><b>Откл.</b></div>
+            <div class="variance-row"><span>Выручка</span><span>100</span><span>94</span><span>-6%</span></div>
+            <div class="variance-row"><span>Расходы</span><span>62</span><span>68</span><span>+10%</span></div>
+            <div class="variance-row"><span>Маржа</span><span>38</span><span>26</span><span>-12</span></div>
+          </div>
+          <ul>
+            <li>контроль бюджета;</li>
+            <li>разбор причин отклонений;</li>
+            <li>корректировка плана на следующий период.</li>
+          </ul>
+        </article>
+        <article class="report-card report-demo-card owner-dashboard-card">
+          <div class="report-card-top">
+            <span>Owner Dashboard</span>
+            <h3>Дашборд собственника</h3>
+            <p>Собирает ключевые показатели на одном экране: деньги, прибыль, дебиторку, кредиторку, маржу и динамику выполнения плана.</p>
+          </div>
+          <div class="report-preview owner-preview" aria-hidden="true">
+            <div class="owner-kpi"><b>Выручка</b><strong>+18%</strong></div>
+            <div class="owner-kpi"><b>Маржа</b><strong>32%</strong></div>
+            <div class="owner-kpi"><b>ДДС</b><strong>OK</strong></div>
+            <div class="owner-kpi"><b>ДЗ / КЗ</b><strong>под контролем</strong></div>
+            <div class="owner-line"></div>
+          </div>
+          <ul>
+            <li>быстрый обзор бизнеса;</li>
+            <li>управленческие выводы без перегруза;</li>
+            <li>удобно для еженедельного контроля.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="report-source-note">
+        <p>Ориентиры для демо-логики: публичный <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/sample-financial-download" target="_blank" rel="noopener">Microsoft Power BI Financial Sample</a>. Визуальные превью на этой странице созданы специально для сайта и не используют клиентские данные.</p>
+      </div>
+    </section>
+
+    <section class="section privacy-section">
+      <div><p class="eyebrow">Конфиденциальность</p><h2>Финансовые данные требуют аккуратной работы</h2></div>
+      <div>
+        <p>Финансовые данные бизнеса не публикуются и не используются вне согласованных задач. Для демонстрации на сайте применяются обезличенные или демонстрационные примеры. По запросу возможно подписание NDA.</p>
+        <ul><li>Не публикую клиентские данные.</li><li>Не показываю реальные суммы и контрагентов без разрешения.</li><li>Использую демонстрационные данные для примеров.</li><li>Результаты диагностики предварительные и требуют проверки на реальных данных.</li></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="contact-copy">
+        <p class="eyebrow">Заявка</p>
+        <h2>Получить предварительный разбор финансовой аналитики</h2>
+        <p>Оставьте контакты, и я свяжусь с вами после просмотра результата диагностики. В заявке будут переданы ответы квиза, индекс финансовой прозрачности и рекомендованный формат работы. Для точных выводов потребуется разбор фактических данных бизнеса.</p>
+        <div class="contact-links"><a href="tel:+79625168369">+7 962 516-83-69</a><a href="mailto:irinavantukh@mail.ru">irinavantukh@mail.ru</a><a href="https://t.me/irinavantukh_website_bot">Telegram</a></div>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <label>Имя<input type="text" name="name" autocomplete="name" required></label>
+        <label>Телефон<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Email<input type="email" name="email" autocomplete="email"></label>
+        <label>Telegram<input type="text" name="telegram" placeholder="@username или ссылка"></label>
+        <label>Комментарий<textarea name="comment" rows="4" placeholder="Коротко опишите задачу"></textarea></label>
+        <label class="consent-row"><input type="checkbox" name="consent" required><span>Я согласен(на) на обработку персональных данных и принимаю <a href="privacy.html">политику конфиденциальности</a> и <a href="consent.html">согласие</a>.</span></label>
+        <button class="btn primary" type="submit">Получить предварительный разбор</button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© 2026 Ирина Вантух</span><span>Финансовая аналитика + ИИ</span><a href="privacy.html">Политика конфиденциальности</a></footer>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel"><button class="modal-close" type="button" id="modalClose" aria-label="Закрыть">×</button><h3 id="modalTitle"></h3><p id="modalText"></p></div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
