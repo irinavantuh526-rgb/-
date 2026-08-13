@@ -11,3 +11,4 @@ node_modules/
 
 # Временные файлы сборки
 tmp_pdf/
+dist/

@@ -1,0 +1,15 @@
+{
+  "name": "financial-analytics-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Сайт-визитка: финансовая аналитика и ИИ",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
